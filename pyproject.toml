@@ -7,7 +7,7 @@ name = "dartfx-usbls"
 dynamic = ["version"]
 description = ''
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 license = "MIT"
 keywords = []
 authors = [
@@ -22,7 +22,9 @@ classifiers = [
 ]
 dependencies = [
   "bs4",
+  "dartfx-utils @ git+https://github.com/DataArtifex/dartfx-utils.git@main",
   "pandas",
+  "pyarrow",
   "requests",
   "tabulate"
 ]
@@ -49,7 +51,7 @@ path = "src/dartfx/usbls/__about__.py"
 dependencies = [
   "coverage[toml]>=6.5",
   "requests",
-  "pytest",
+  "pytest>=9",
 ]
 [tool.hatch.envs.default.scripts]
 test = "pytest {args:tests}"
@@ -73,6 +75,9 @@ dependencies = [
 [tool.hatch.envs.types.scripts]
 check = "mypy --install-types --non-interactive {args:src/dartfx/usbls tests}"
 
+[tool.hatch.metadata]
+allow-direct-references = true
+
 [tool.coverage.run]
 source_pkgs = ["usbls", "tests"]
 branch = true
@@ -83,7 +88,7 @@ omit = [
 
 [tool.coverage.paths]
 source = ["src/dartfx/usbls", "*/usbls/src/dartfx/usbls"]
-tests = ["tests", "*/dartfx/usbls/tests"]
+tests = ["tests"]
 
 [tool.coverage.report]
 exclude_lines = [

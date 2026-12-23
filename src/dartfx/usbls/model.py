@@ -1,15 +1,17 @@
-from datetime import datetime
-from functools import cache
 import json
 import logging
-import re
-from typing import Optional
-from bs4 import BeautifulSoup
-import pandas as pd
 import os
-import xml.etree.cElementTree as ET
+import re
+from datetime import datetime
+from functools import cache
+from typing import Optional
 
+import pandas as pd
 import requests
+from bs4 import BeautifulSoup
+
+from dartfx.utils import xml as ET
+
 
 def _load_databases():
     """Load databases configuration from JSON file."""
@@ -310,6 +312,8 @@ class BlsDatabase:
             logging.debug(f"Loading database DDI from {self.ddic_filepath}")
             tree = ET.parse(self.ddic_filepath)
             ddi_codebook = tree.getroot()
+            if ddi_codebook is None:
+                raise ValueError(f"XML file has no root element: {self.ddic_filepath}")
         else:
             logging.debug("Generating database DDI")
             ddi_codebook = ET.Element("{ddi:codebook:2_5}codeBook")
@@ -641,7 +645,8 @@ class BlsFile:
             timeout: Request timeout in seconds (default: 30)
         """
         import time
-        from requests.exceptions import RequestException, Timeout, ConnectionError
+
+        from requests.exceptions import ConnectionError, RequestException, Timeout
         
         temp_filepath = f"{self.filepath}.tmp"
         
